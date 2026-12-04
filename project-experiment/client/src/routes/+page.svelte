@@ -1,6 +1,7 @@
 <main>
 	<h1>MC Championship API Test</h1>
 	<p><a href="/events">→ View event list</a></p>
+	<p><a href="/admin">→ Enter graph data</a></p>
 </main>
 
 <style>

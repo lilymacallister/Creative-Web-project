@@ -2,7 +2,7 @@
 	// `data` holds what load() in +page.server.js returned.
 	let { data } = $props();
 
-	let events = data.data.data;
+	let events = data.data;
 </script>
 
 <main>
@@ -13,8 +13,8 @@
 		{#each events as event}
 			<li class="event-card" style="border-left-color: #FF0000">
 				<div class="primary-info-section">
-					<strong>MCC {event}</strong>
-					<span><a href="/events/{event}">View teams</a></span>
+					<strong>{event.name}</strong>
+					<span><a href="/events/{event.id}">View teams</a></span>
 				</div>
 			</li>
 		{/each}

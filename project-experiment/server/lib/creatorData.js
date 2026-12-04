@@ -1,4 +1,4 @@
-import Creator from '../models/Creator.js';
+import { Creator } from '../models/Schemas.js';
 
 export async function getAll() {
 	return Creator.find();
