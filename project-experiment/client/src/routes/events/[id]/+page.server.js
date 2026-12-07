@@ -1,16 +1,13 @@
 import { error } from '@sveltejs/kit';
-import { getEvent } from '#lib/server/eventApi.js';
+import { fetchStoredEvent } from '#lib/server/eventApi.js';
 
 export async function load({ params }) {
 	try {
 		const id = params.id;
-		const eventData = await getEvent(id);
-
-		return { id, eventData };
+		const event = await fetchStoredEvent(id);
+		return { event };
 	} catch (err) {
-		console.error('Failed to reach the API:', err.message);
-
-		// 502 = Bad Gateway: we could not get an answer from Express.
-		error(502, "Couldn't reach the API. Is the Express server running?");
+		console.error('Failed to load stored event:', err.message);
+		error(err.message.includes('was not found') ? 404 : 502, err.message);
 	}
 }

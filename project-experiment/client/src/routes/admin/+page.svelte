@@ -299,11 +299,6 @@
 		margin: 0.75rem 0 0.25rem;
 	}
 
-	header p,
-	.section-hint {
-		color: #555;
-	}
-
 	.card {
 		border: 1px solid #d8dce2;
 		border-radius: 0.75rem;
@@ -380,10 +375,6 @@
 		font-weight: 400;
 	}
 
-	.section-hint {
-		margin-top: -0.5rem;
-	}
-
 	.team-list {
 		display: grid;
 		gap: 1rem;
@@ -406,10 +397,6 @@
 		margin-bottom: 0;
 	}
 
-	.team-heading label {
-		width: min(12rem, 45%);
-	}
-
 	.player-list {
 		display: grid;
 		gap: 0.75rem;
@@ -428,11 +415,6 @@
 		display: grid;
 		gap: 0.25rem;
 		padding-bottom: 0.6rem;
-	}
-
-	.player-api-name span {
-		color: #626a75;
-		font-size: 0.8rem;
 	}
 
 	.uuid-lookup {
@@ -488,10 +470,6 @@
 		.team-heading {
 			align-items: start;
 			flex-direction: column;
-		}
-
-		.team-heading label {
-			width: 100%;
 		}
 	}
 </style>

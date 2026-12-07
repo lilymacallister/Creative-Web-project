@@ -10,9 +10,6 @@ export async function GET({ params }) {
 	try {
 		const response = await getEvent(id);
 		const eventData = response?.data;
-		if (!eventData?.creators || typeof eventData.creators !== 'object') {
-			throw new Error('The MCC API response did not contain a team roster.');
-		}
 
 		const teams = Object.entries(eventData.creators)
 			.filter(([name]) => !['SPECTATORS', 'NONE'].includes(name.trim().toUpperCase()))

@@ -111,10 +111,14 @@ app.get('/api/events', async (req, res) => {
 
 app.get('/api/events/:id', async (req, res) => {
 	try {
-		res.json(await eventData.getById(req.params.id));
+		const event = await eventData.getById(req.params.id);
+		if (!event) {
+			return res.status(404).json({ error: `No event found with id ${req.params.id}` });
+		}
+		res.json(event);
 	} catch (err) {
-		console.error('Failed to read events:', err.message);
-		res.status(500).json({ error: 'Could not read events' });
+		console.error('Failed to read event:', err.message);
+		res.status(500).json({ error: 'Could not read event' });
 	}
 });
 

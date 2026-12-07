@@ -11,6 +11,17 @@ export async function fetchStoredEvents() {
 	return res.json();
 }
 
+export async function fetchStoredEvent(id) {
+	const res = await fetch(`${API_URL}/api/events/${encodeURIComponent(id)}`);
+
+	if (!res.ok) {
+		const message = res.status === 404 ? `Event ${id} was not found in the database.` : `API responded with ${res.status}`;
+		throw new Error(message);
+	}
+
+	return res.json();
+}
+
 export async function fetchEvents() {
 	const res = await fetch(`https://api.mcchampionship.com/v1/events`);
 
