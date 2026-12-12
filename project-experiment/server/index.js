@@ -250,6 +250,49 @@ app.post('/api/participations', async (req, res) => {
 	}
 });
 
+app.get('/api/team-links', async (req, res) => {
+    try {
+        // Get all participations
+        const participations = await participationData.getAll();
+
+        // Get all creators to map their IDs to names
+        const creators = await creatorData.getAll();
+        const creatorMap = creators.reduce((map, creator) => {
+            map[creator._id.toString()] = creator.name; // Map creator ID to name
+            return map;
+        }, {});
+
+        // Group participations by team
+        const teamGroups = participations.reduce((groups, participation) => {
+            const teamId = participation.team.toString();
+            if (!groups[teamId]) {
+                groups[teamId] = [];
+            }
+            groups[teamId].push(participation.creator.toString());
+            return groups;
+        }, {});
+
+        // Create links between players in the same team
+        const links = [];
+        for (const teamId in teamGroups) {
+            const players = teamGroups[teamId];
+            for (let i = 0; i < players.length; i++) {
+                for (let j = i + 1; j < players.length; j++) {
+                    links.push({
+                        source: creatorMap[players[i]],
+                        target: creatorMap[players[j]]
+                    });
+                }
+            }
+        }
+
+        res.json(links);
+    } catch (err) {
+        console.error('Failed to generate graph links:', err.message);
+        res.status(500).json({ error: 'Could not generate graph links' });
+    }
+});
+
 // --- Connect to MongoDB, then start listening --------------------------------
 // The connection string (MONGODB_URI) comes from .env. The database name is
 // part of that string. The collection comes from the model's name (see

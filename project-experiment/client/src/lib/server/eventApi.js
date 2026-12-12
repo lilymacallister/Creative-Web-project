@@ -1,5 +1,25 @@
 import { API_URL } from '$app/env/private';
 
+export async function getTeamLinks() {
+	const res = await fetch(`${API_URL}/api/team-links`);
+
+	if (!res.ok) {
+		throw new Error(`API responded with ${res.status}`);
+	}
+
+	return res.json();
+}
+
+export async function fetchCreators() {
+	const res = await fetch(`${API_URL}/api/creators`);
+
+	if (!res.ok) {
+		throw new Error(`API responded with ${res.status}`);
+	}
+
+	return res.json();
+}
+
 export async function fetchStoredEvents() {
 	// await means: pause here until Express answers, then carry on.
 	const res = await fetch(`${API_URL}/api/events`);
