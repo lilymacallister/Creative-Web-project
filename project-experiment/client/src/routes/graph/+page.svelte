@@ -9,9 +9,17 @@
         links: data.data.links
     }
 
+    let { nodeBlank, nodeConnected, nodeHovered, connectionBlank, connectionHovered } = { 
+        nodeBlank: "#666",
+        nodeConnected: "royalblue",
+        nodeHovered: "green",
+        connectionBlank: "#999",
+        connectionHovered: "#68d"
+    };
+
     onMount(() => {
-        const width = 800;
-        const height = 600;
+        const width = 1000;
+        const height = 750;
 
         const svg = d3.select("#graph")
             .attr("width", width)
@@ -30,8 +38,8 @@
         svg.call(zoom);
 
         const simulation = d3.forceSimulation(graphData.nodes)
-            .force("link", d3.forceLink(graphData.links).id(d => d.id).distance(d => 60))
-            .force("charge", d3.forceManyBody().strength(-300))
+            .force("link", d3.forceLink(graphData.links).id(d => d.id).distance(d => 300 / (d.value * d.value)))
+            .force("charge", d3.forceManyBody().strength(-500))
             .force("center", d3.forceCenter(width / 2, height / 2));
 
         // Add links
@@ -42,8 +50,8 @@
             .enter()
             .append("line")
             .attr("class", "link")
-            .attr("stroke-width", d => Math.sqrt(d.value))
-            .attr("stroke", "#999")
+            .attr("stroke-width", d => d.value)
+            .attr("stroke", connectionBlank)
             .attr("stroke-opacity", 0.6);
 
         // Add nodes
@@ -54,7 +62,7 @@
             .enter()
             .append("circle")
             .attr("r", 10)
-            .attr("fill", "steelblue")
+            .attr("fill", nodeBlank)
             .call(d3.drag()
                 .on("start", dragStarted)
                 .on("drag", dragged)
@@ -121,6 +129,24 @@
 
         // Hover event handlers
         function handleMouseOver(event, d) {
+            link
+                .attr("stroke", linkData => 
+                    linkData.source.id === d.id || linkData.target.id === d.id ? connectionHovered : connectionBlank
+                )
+                .attr("stroke-opacity", linkData => 
+                    linkData.source.id === d.id || linkData.target.id === d.id ? 1 : 0.6
+                );
+
+            node
+                .attr("fill", nodeData => 
+                    graphData.links.some(linkData => 
+                        (linkData.source.id === d.id && linkData.target.id === nodeData.id) ||
+                        (linkData.target.id === d.id && linkData.source.id === nodeData.id)
+                    ) ? nodeConnected : nodeBlank
+                );
+
+            d3.select(event.target).attr("fill", nodeHovered);
+
             tooltip
                 .style("visibility", "visible")
                 .text(d.info)
@@ -129,6 +155,13 @@
         }
 
         function handleMouseOut() {
+            link
+                .attr("stroke", connectionBlank)
+                .attr("stroke-opacity", 0.6);
+
+            node
+                .attr("fill", nodeBlank);
+
             tooltip.style("visibility", "hidden");
         }
     });
@@ -142,7 +175,7 @@
 
 <style>
     main {
-        max-width: 36rem;
+        max-width: 64rem;
         margin: 2rem auto;
         padding: 0 1.5rem;
         font-family: system-ui, sans-serif;

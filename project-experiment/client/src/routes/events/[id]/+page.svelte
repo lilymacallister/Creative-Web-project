@@ -60,7 +60,7 @@
 
 <style>
 	main {
-		max-width: 62rem;
+		max-width: 64rem;
 		margin: 2rem auto;
 		padding: 0 1.25rem 3rem;
 		font-family: system-ui, sans-serif;

@@ -278,10 +278,21 @@ app.get('/api/team-links', async (req, res) => {
             const players = teamGroups[teamId];
             for (let i = 0; i < players.length; i++) {
                 for (let j = i + 1; j < players.length; j++) {
-                    links.push({
-                        source: creatorMap[players[i]],
-                        target: creatorMap[players[j]]
-                    });
+                    const source = creatorMap[players[i]];
+                    const target = creatorMap[players[j]];
+
+                    const existingLink = links.find(
+                        link =>
+                            (link.source === source && link.target === target) ||
+                            (link.source === target && link.target === source)
+                    );
+
+                    if (existingLink) {
+                        existingLink.value++;
+                    } else {
+                        // Add a new link if it doesn't exist
+                        links.push({source: source, target: target, value: 1});
+                    }
                 }
             }
         }

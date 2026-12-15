@@ -23,7 +23,7 @@
 
 <style>
 	main {
-		max-width: 36rem;
+		max-width: 64rem;
 		margin: 2rem auto;
 		padding: 0 1.5rem;
 		font-family: system-ui, sans-serif;
